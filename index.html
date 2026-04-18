@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Cinta Untukmu 💖</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(135deg, #ff9ecf, #ffc1e3);
+}
+
+/* SCORE */
+#score {
+  position: fixed;
+  top: 10px;
+  left: 15px;
+  font-size: 18px;
+  color: white;
+}
+
+/* PLAYER */
+#player {
+  position: absolute;
+  bottom: 20px;
+  font-size: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* HEART */
+.heart {
+  position: absolute;
+  font-size: 28px;
+}
+
+/* WIN */
+#winMessage {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 20px pink;
+  width: 80%;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ff69b4;
+  color: white;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<div id="score">Score: 0 💖</div>
+<div id="player">🐻</div>
+
+<div id="winMessage">
+  <h2>💖 Untuk Arum Khoirunnisaa 💖</h2>
+  <p>
+    Kamu berhasil menangkap semua cinta aku 🥺💕<br><br>
+    Aku sayang banget sama kamu ❤️<br>
+    Mau jadi milikku selamanya? 🥰
+  </p>
+  <button onclick="alert('Aku bahagia banget! 💖')">💖 IYA</button>
+</div>
+
+<script>
+let score = 0;
+let player = document.getElementById("player");
+
+// ===== GERAK PLAYER (PC) =====
+document.addEventListener("mousemove", (e) => {
+  player.style.left = e.clientX + "px";
+});
+
+// ===== GERAK PLAYER (HP / TOUCH) =====
+document.addEventListener("touchmove", (e) => {
+  let touch = e.touches[0];
+  player.style.left = touch.clientX + "px";
+});
+
+// ===== SPAWN HEART =====
+function createHeart() {
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.top = "-50px";
+
+  let speed = 2 + Math.random() * 3;
+
+  document.body.appendChild(heart);
+
+  let fall = setInterval(() => {
+    heart.style.top = heart.offsetTop + speed + "px";
+
+    let playerRect = player.getBoundingClientRect();
+    let heartRect = heart.getBoundingClientRect();
+
+    if (
+      heartRect.bottom > playerRect.top &&
+      heartRect.left < playerRect.right &&
+      heartRect.right > playerRect.left
+    ) {
+      heart.remove();
+      clearInterval(fall);
+      score++;
+
+      document.getElementById("score").innerText = "Score: " + score + " 💖";
+
+      if (score >= 10) {
+        document.getElementById("winMessage").style.display = "block";
+      }
+    }
+
+    if (heart.offsetTop > window.innerHeight) {
+      heart.remove();
+      clearInterval(fall);
+    }
+
+  }, 20);
+}
+
+setInterval(createHeart, 700);
+</script>
+
+</body>
+</html>

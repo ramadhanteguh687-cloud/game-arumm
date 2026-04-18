@@ -1,0 +1,82 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: pink;
+  overflow: hidden;
+}
+
+/* CARD */
+.card {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  background: #fff0f5;
+  padding: 30px;
+  border-radius: 20px;
+  width: 300px;
+  margin: 100px auto;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+}
+
+h1 {
+  color: #ff4da6;
+}
+
+.message {
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+/* BUTTON */
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  background: #ff69b4;
+  color: white;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* HEART ANIMATION */
+.hearts::before,
+.hearts::after {
+  content: "💖 💕 💗 💓 💞 💘";
+  position: absolute;
+  width: 100%;
+  animation: fall 10s linear infinite;
+  font-size: 24px;
+}
+
+.hearts::after {
+  animation-delay: 5s;
+}
+
+@keyframes fall {
+  0% {
+    top: -10%;
+    left: 0;
+  }
+  100% {
+    top: 110%;
+    left: 100%;
+  }
+}
+
+/* BEAR DECORATION */
+body::after {
+  content: "🐻‍❄️🐻🐻‍❄️🐻";
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  font-size: 40px;
+  opacity: 0.7;
+}
